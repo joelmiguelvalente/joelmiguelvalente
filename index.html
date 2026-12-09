@@ -1,44 +1,43 @@
 <!doctype html>
 <html lang="es">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="description" content="Joel Miguel Valente — Desarrollador Web Full Stack (Frontend y Backend) desde Malvinas Argentinas. React, Astro, PHP, MySQL, Supabase y Firebase." />
-		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF9F6" />
-		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
-		<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Public+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
-			rel="stylesheet"
-		/>
-		<title>Joel Miguel Valente — Desarrollador Web Full Stack</title>
-		<script>
-			// Aplica el tema antes del primer paint para evitar FOUC
-			(function () {
-				try {
-					var saved = localStorage.getItem('theme');
-					var preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-					document.documentElement.dataset.theme = saved || preferred;
-				} catch {
-					document.documentElement.dataset.theme = 'light';
-				}
-			})();
-		</script>
-		<script>
-			// BrowserRouter + base './': una ruta con barra final resolvería los
-			// assets relativos dentro de /proyectos/ y daría 404. Se normaliza.
-			(function () {
-				var path = location.pathname;
-				if (path.length > 1 && /\/$/.test(path)) {
-					location.replace(path.replace(/\/+$/, '') + location.search + location.hash);
-				}
-			})();
-		</script>
-	</head>
-	<body>
-		<div id="root"></div>
-		<script type="module" src="/src/main.jsx"></script>
-	</body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Joel Miguel Valente — Desarrollador Web Full Stack (Frontend y Backend) desde Malvinas Argentinas. React, Astro, PHP, MySQL, Supabase y Firebase." />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF9F6" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+	href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Public+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+	rel="stylesheet"
+/>
+<meta name="google-site-verification" content="df6TZkp6-QYuJe4AnsPAuNAVmzZyjKsHbE4N9sBq2AY" />
+<title>Joel Miguel Valente - Desarrollador Web Full Stack</title>
+<script>
+	// Aplica el tema antes del primer paint para evitar FOUC
+	(function () {
+		try {
+			var saved = localStorage.getItem('theme');
+			var preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			document.documentElement.dataset.theme = saved || preferred;
+		} catch {
+			document.documentElement.dataset.theme = 'light';
+		}
+	})();
+	// BrowserRouter + base './': una ruta con barra final resolvería los
+	// assets relativos dentro de /proyectos/ y daría 404. Se normaliza.
+	(function () {
+		var path = location.pathname;
+		if (path.length > 1 && /\/$/.test(path)) {
+			location.replace(path.replace(/\/+$/, '') + location.search + location.hash);
+		}
+	})();
+</script>
+</head>
+<body>
+	<div id="root"></div>
+	<script type="module" src="/src/main.jsx"></script>
+</body>
 </html>
