@@ -72,6 +72,7 @@ export default function Footer() {
 						<ul>
 							<li><Link to="/proyectos">Proyectos</Link></li>
 							<li><Link to="/sobre-mi">Sobre mí</Link></li>
+							<li><Link to="/certificados">Certificados</Link></li>
 							<li><Link to="/cv">CV</Link></li>
 						</ul>
 						<p className="eyebrow">Enlaces</p>

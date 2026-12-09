@@ -1,0 +1,133 @@
+{
+	"groups": [
+		{
+			"label": "Reciente",
+			"issuer": "Talento Tech",
+			"items": [
+				{
+					"title": "React JS",
+					"file": "Certificado-React-JS-TalentoTech.pdf",
+					"date": null,
+					"verify": null
+				}
+			]
+		},
+		{
+			"label": "Bases y herramientas",
+			"issuer": "ONE · Alura Latam",
+			"year": "2022",
+			"items": [
+				{
+					"title": "Principiante en programación G3 — ONE",
+					"file": "Principiante-en-programacion-G3.pdf",
+					"date": "15 ago 2022",
+					"verify": "https://app.aluracursos.com/certificate/3b111352-5508-4cc7-8255-5c14b304ce30"
+				},
+				{
+					"title": "Lógica de programación 1: primeros pasos",
+					"file": "Certificado-Logica-de-programacion-1.pdf",
+					"date": "10 ago 2022",
+					"verify": "https://app.aluracursos.com/certificate/d1e74800-93a8-4138-9473-d75e24f9e9b9"
+				},
+				{
+					"title": "Lógica de programación 2: conceptos primordiales",
+					"file": "Certificado-Logica-de-programacion-2.pdf",
+					"date": "12 ago 2022",
+					"verify": "https://app.aluracursos.com/certificate/c680a96d-46c9-401d-bdb6-c20b6b1cbbd7"
+				},
+				{
+					"title": "Lógica de programación 3: juegos y animaciones",
+					"file": "Certificado-Logica-de-programacion-3.pdf",
+					"date": "13 ago 2022",
+					"verify": "https://app.aluracursos.com/certificate/6c7276ed-8b5e-4d7f-b7c5-97d90b3b52c7"
+				},
+				{
+					"title": "Git y GitHub: controle y comparta su código",
+					"file": "Certificado-git-y-github.pdf",
+					"date": "15 ago 2022",
+					"verify": "https://app.aluracursos.com/certificate/619734d0-06d7-48e1-ab86-61e82143fc5c"
+				},
+				{
+					"title": "Productividad 1: estrategias para actividades diarias",
+					"file": "Certificado-Productividad.pdf",
+					"date": "19 ago 2022",
+					"verify": "https://app.aluracursos.com/certificate/aa534167-c8a5-47b3-a60a-527afb4a013a"
+				},
+				{
+					"title": "LinkedIn: cómo hacer que tu perfil trabaje por ti",
+					"file": "Certificado-Linkedin.pdf",
+					"date": "18 ago 2022",
+					"verify": "https://app.aluracursos.com/certificate/8d21ec2d-380d-414a-a8c9-c87f50e095c6"
+				}
+			]
+		},
+		{
+			"label": "Frontend",
+			"issuer": "ONE · Alura Latam",
+			"year": "2022",
+			"items": [
+				{
+					"title": "HTML5 y CSS3 1: mi primera página web",
+					"file": "Certificado-HTML5CSS3-1.pdf",
+					"date": "11 ago 2022",
+					"verify": "https://app.aluracursos.com/certificate/932c5a3f-ee64-4b43-b89c-e4e536e78475"
+				},
+				{
+					"title": "HTML5 y CSS3 2: posicionamiento, listas y navegación",
+					"file": "Certificado-HTML5CSS3-2.pdf",
+					"date": "12 ago 2022",
+					"verify": "https://app.aluracursos.com/certificate/ec7a3249-0fa0-4e7b-aaab-9deaa1acb174"
+				},
+				{
+					"title": "HTML5 y CSS3 3: formularios y tablas",
+					"file": "Certificado-HTML5CSS3-3.pdf",
+					"date": "12 ago 2022",
+					"verify": "https://app.aluracursos.com/certificate/94862fd1-e0d8-44a7-9562-134073b80acd"
+				},
+				{
+					"title": "HTML5 y CSS3 4: avanzando en CSS",
+					"file": "Certificado-HTML5CSS3-4.pdf",
+					"date": "12 ago 2022",
+					"verify": "https://app.aluracursos.com/certificate/7f8948cd-3b8c-4fd0-82b7-7aedb260d916"
+				},
+				{
+					"title": "Flexbox: posicione elementos en la pantalla",
+					"file": "Certificado-Flexbox-posiciones.pdf",
+					"date": "30 sep 2022",
+					"verify": "https://app.aluracursos.com/certificate/c10deb7a-7e87-4722-b830-add290ced55d"
+				},
+				{
+					"title": "CSS Grid: simplificando layouts",
+					"file": "Certificado-CSS-Grid-simplificando-layouts.pdf",
+					"date": "1 oct 2022",
+					"verify": "https://app.aluracursos.com/certificate/db4fb093-a6f4-4f2e-a93d-a6afaad03cfc"
+				},
+				{
+					"title": "Arquitectura CSS: descomplicando los problemas",
+					"file": "Certificado-Arquitectura.pdf",
+					"date": "1 oct 2022",
+					"verify": "https://app.aluracursos.com/certificate/df4bbd1c-598a-4e0e-afef-b627fb0be59c"
+				}
+			]
+		},
+		{
+			"label": "JavaScript",
+			"issuer": "ONE · Alura Latam",
+			"year": "2022",
+			"items": [
+				{
+					"title": "JavaScript: primeros pasos con el lenguaje",
+					"file": "Certificado-Javascript-primeros-pasos.pdf",
+					"date": "2 oct 2022",
+					"verify": "https://app.aluracursos.com/certificate/13c36c2f-699f-4751-a21c-c9e4afd2f0c9"
+				},
+				{
+					"title": "JS en la web: CRUD con JavaScript asíncrono",
+					"file": "Certificado-Javascript-Crud-asincrono.pdf",
+					"date": "4 oct 2022",
+					"verify": "https://app.aluracursos.com/certificate/78e8af13-b4c1-4419-9d29-071a196bde27"
+				}
+			]
+		}
+	]
+}

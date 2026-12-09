@@ -6,6 +6,7 @@ import Home from '@pages/Home.jsx';
 import Proyectos from '@pages/Proyectos.jsx';
 import SobreMi from '@pages/SobreMi.jsx';
 import CV from '@pages/CV.jsx';
+import Certificados from '@pages/Certificados.jsx';
 import NotFound from '@pages/NotFound.jsx';
 
 function ScrollToTop() {
@@ -37,6 +38,7 @@ export default function App() {
 					<Route path="/" element={<Home />} />
 					<Route path="/proyectos" element={<Proyectos />} />
 					<Route path="/sobre-mi" element={<SobreMi />} />
+					<Route path="/certificados" element={<Certificados />} />
 					<Route path="/cv" element={<CV />} />
 					<Route path="*" element={<NotFound />} />
 				</Routes>

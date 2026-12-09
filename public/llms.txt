@@ -7,6 +7,7 @@
 - [Inicio](https://joelmiguelvalente.dev.ar/): presentación, proyectos destacados, carrusel de proyectos secundarios y stack técnico.
 - [Proyectos](https://joelmiguelvalente.dev.ar/proyectos/): índice completo de proyectos, agrupados por estado (en progreso, terminados, pausados y abandonados), con capturas y enlaces a demo y código.
 - [Sobre mí](https://joelmiguelvalente.dev.ar/sobre-mi/): trayectoria autodidacta, principios DRY, SOLID y KISS, y servicios que ofrece.
+- [Certificaciones](https://joelmiguelvalente.dev.ar/certificados/): 17 certificados de cursos, con enlace al PDF y verificación cuando está disponible.
 - [CV](https://joelmiguelvalente.dev.ar/cv/): currículum imprimible con perfil, proyectos destacados, stack técnico y servicios.
 
 ## Servicios

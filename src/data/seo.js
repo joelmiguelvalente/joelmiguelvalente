@@ -14,6 +14,10 @@ export const SEO_PAGES = {
 		title: 'Sobre mí - Joel Miguel Valente',
 		description: 'Conocé a Joel Miguel Valente: desarrollador web full stack autodidacta, sus principios de trabajo y los servicios que ofrece.',
 	},
+	'/certificados': {
+		title: 'Certificaciones - Joel Miguel Valente',
+		description: 'Certificados de Joel Miguel Valente: React JS (Talento Tech) y formación ONE de Alura Latam en HTML, CSS, JavaScript, Git y lógica de programación.',
+	},
 	'/cv': {
 		title: 'CV - Joel Miguel Valente',
 		description: 'Currículum de Joel Miguel Valente: proyectos destacados, stack técnico y servicios como desarrollador web full stack.',

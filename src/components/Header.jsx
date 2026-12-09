@@ -20,6 +20,7 @@ export default function Header() {
 					<NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : undefined)}>Inicio</NavLink>
 					<NavLink to="/proyectos" className={({ isActive }) => (isActive ? 'active' : undefined)}>Proyectos</NavLink>
 					<NavLink to="/sobre-mi" className={({ isActive }) => (isActive ? 'active' : undefined)}>Sobre mí</NavLink>
+					<NavLink to="/certificados" className={({ isActive }) => (isActive ? 'active' : undefined)}>Certificados</NavLink>
 					<NavLink to="/cv" className={({ isActive }) => (isActive ? 'active' : undefined)}>CV</NavLink>
 				</nav>
 
