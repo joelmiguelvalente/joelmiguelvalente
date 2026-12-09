@@ -4,7 +4,8 @@ import { Link } from 'react-router';
 //
 import '@styles/footer.css';
 
-const EMAIL = 'joelmiguelvalente@gmail.com';
+const EMAIL = 'joelmiguelvalente@gmail.com'
+const SOURCE_URL = 'https://github.com/joelmiguelvalente/joelmiguelvalente';
 
 export default function Footer() {
 	const [copied, setCopied] = useState(false);
@@ -84,7 +85,7 @@ export default function Footer() {
 
 				<div className="footer-bottom">
 					<p>© {new Date().getFullYear()} Joel Miguel Valente · Malvinas Argentinas, Buenos Aires</p>
-					<p>Hecho con React + Vite · <a href="https://github.com/joelmiguelvalente" target="_blank" rel="noreferrer">Código fuente</a></p>
+					<p>Hecho con React + Vite · <a href={SOURCE_URL} target="_blank" rel="noreferrer" aria-label="Código fuente en GitHub (se abre en una pestaña nueva)">Código fuente</a></p>
 				</div>
 			</div>
 		</footer>
