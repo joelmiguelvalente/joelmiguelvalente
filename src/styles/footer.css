@@ -106,15 +106,18 @@
 	color: var(--text-muted);
 }
 
+/* Link inline dentro de un párrafo: necesita una señal que no sea solo color
+	(Lighthouse / WCAG 1.4.1 Use of Color). */
 .footer-bottom a {
 	color: var(--accent);
-	text-decoration: none;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
 }
 
 .footer-bottom a:hover {
 	color: var(--accent-strong);
-	text-decoration: underline;
-	text-underline-offset: 3px;
+	text-decoration-thickness: 2px;
 }
 
 @media (max-width: 720px) {

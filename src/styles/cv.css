@@ -51,6 +51,14 @@
 	color: var(--text-muted);
 }
 
+/* Enlaces inline: no depender solo del color para distinguirlos del texto. */
+.cv-contact a {
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+}
+
 .cv-section {
 	margin-top: 1.75rem;
 }
@@ -224,6 +232,12 @@
 	}
 
 	a {
+		color: #111111;
+		text-decoration: none;
+	}
+
+	/* El selector de pantalla es más específico: se revierte también en print. */
+	.cv-contact a {
 		color: #111111;
 		text-decoration: none;
 	}
