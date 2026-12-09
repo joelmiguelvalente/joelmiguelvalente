@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joelmiguelvalente.dev.ar/sitemap.xml

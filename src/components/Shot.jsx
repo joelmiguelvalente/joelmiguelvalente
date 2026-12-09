@@ -1,11 +1,10 @@
 import { useState } from 'react'
-
-const base = import.meta.env.BASE_URL || './';
+import { assetUrl } from '@services/assetUrl.js';
 
 /** Captura de pantalla del proyecto (o placeholder tipográfico si no existe). */
 export default function Shot({ project, className = '', sizes }) {
 	const [failed, setFailed] = useState(false);
-	const src = project.shot ? `${base}${project.shot}` : null;
+	const src = project.shot ? assetUrl(project.shot) : null;
 
 	if (!src || failed) {
 		return (
