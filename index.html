@@ -26,6 +26,16 @@
 				}
 			})();
 		</script>
+		<script>
+			// BrowserRouter + base './': una ruta con barra final resolvería los
+			// assets relativos dentro de /proyectos/ y daría 404. Se normaliza.
+			(function () {
+				var path = location.pathname;
+				if (path.length > 1 && /\/$/.test(path)) {
+					location.replace(path.replace(/\/+$/, '') + location.search + location.hash);
+				}
+			})();
+		</script>
 	</head>
 	<body>
 		<div id="root"></div>

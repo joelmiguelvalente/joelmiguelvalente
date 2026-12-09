@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router';
 import Header from '@components/Header.jsx';
 import Footer from '@components/Footer.jsx';
 import Home from '@pages/Home.jsx';
@@ -17,7 +17,7 @@ function ScrollToTop() {
 }
 
 function SkipLink() {
-	// Button (no anchor) because HashRouter owns location.hash
+	// Botón (no ancla): su acción es mover el foco al <main>, no navegar.
 	const skip = () => document.getElementById('contenido')?.focus();
 	return (
 		<button type="button" className="skip-link" onClick={skip}>
@@ -28,7 +28,7 @@ function SkipLink() {
 
 export default function App() {
 	return (
-		<HashRouter>
+		<BrowserRouter>
 			<ScrollToTop />
 			<SkipLink />
 			<Header />
@@ -42,6 +42,6 @@ export default function App() {
 				</Routes>
 			</main>
 			<Footer />
-		</HashRouter>
+		</BrowserRouter>
 	)
 }

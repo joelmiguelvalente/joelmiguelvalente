@@ -7,7 +7,7 @@
 	"packageManager": "pnpm@12.26.0",
 	"scripts": {
 		"dev": "vite",
-		"build": "vite build",
+		"build": "vite build && node scripts/postbuild.mjs",
 		"preview": "vite preview",
 		"lint": "eslint .",
 		"screenshots": "node scripts/capture.mjs",

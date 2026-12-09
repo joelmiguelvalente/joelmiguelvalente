@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// base './' + HashRouter → funciona en GitHub Pages (project pages o user pages)
-// sin configuración extra de rutas.
+// base './' + BrowserRouter → los assets relativos funcionan tanto en el dominio
+// propio como en /<repo>/ de GitHub Pages. El fallback para rutas profundas se
+// genera en dist/404.html al final del build (ver scripts/postbuild.mjs).
 export default defineConfig({
 	base: './',
 	plugins: [react()],
