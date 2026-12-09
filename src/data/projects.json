@@ -26,6 +26,19 @@
 		"org": "joelmiguelvalente"
 	},
 	{
+		"id": "rubis-burger",
+		"title": "Rubis Burger",
+		"year": null,
+		"status": "activo",
+		"featured": false,
+		"summary": "Sitio con menú digital y panel de administración para Rubis Hamburguesas, una hamburguesería casera de Grand Bourg. El cliente ve el menú y hace el pedido por WhatsApp; el menú se edita desde un CMS.",
+		"solution": "Astro 7 con el menú pre-renderizado y un /admin en SSR protegido con Firebase Auth; dominio y casos de uso separados del framework con arquitectura SOLID.",
+		"stack": ["Astro", "TypeScript", "Firebase", "CSS"],
+		"url": "https://rubis-burger.vercel.app/",
+		"repo": "https://github.com/DevBroken/RubisBurger",
+		"org": "DevBroken"
+	},
+	{
 		"id": "devshop",
 		"title": "DevShop",
 		"year": null,
