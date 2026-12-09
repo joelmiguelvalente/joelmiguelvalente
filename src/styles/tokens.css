@@ -1,0 +1,43 @@
+/**
+	* Joel Miguel Valente
+	* Portfolio Editorial & Técnico
+	* React 19 + Vite · WCAG 2.2 AA/AAA · Sin dependencias
+*/
+:root {
+	color-scheme: light;
+	--bg: #FAF9F6;
+	--surface: #F2F0EB;
+	--text: #181816;
+	--text-muted: #52514E;
+	--border: #D6D4CE;
+	--accent: #1D4ED8;
+	--accent-strong: #1E40AF;
+	--accent-contrast: #FFFFFF;
+	--ok: #15803D;
+	--warn: #B45309;
+	--muted-dot: #78716C;
+	--font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--radius-hairline: 0px;
+	--radius-tag: 3px;
+	--radius-ui: 4px;
+	--transition: 150ms ease;
+	--size-root: 1rem;
+	--header-h: 4rem; /* 4rem = 64px */
+}
+
+[data-theme="dark"] {
+	color-scheme: dark;
+	--bg: #121211;
+	--surface: #1C1C1A;
+	--text: #F4F3EF;
+	--text-muted: #A8A6A0;
+	--border: #2E2E2B;
+	--accent: #60A5FA;
+	--accent-strong: #93C5FD;
+	--accent-contrast: #0B1B33;
+	--ok: #4ADE80;
+	--warn: #FBBF24;
+	--muted-dot: #A8A6A0;
+}

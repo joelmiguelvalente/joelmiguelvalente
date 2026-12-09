@@ -1,0 +1,230 @@
+/* ─── CV (/cv) ────────────────────────────────────────────────────────────── */
+.cv-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-bottom: 2rem;
+	padding-bottom: 1rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.cv-sheet {
+	max-width: 800px;
+	margin-inline: auto;
+	background-color: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-ui);
+	padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.cv-header {
+	padding-bottom: 1.25rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.cv-header h1 {
+	font-family: var(--font-display);
+	font-size: clamp(1.85rem, 4vw, 2.35rem);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+}
+
+.cv-role {
+	margin-top: 0.4rem;
+	font-family: var(--font-mono);
+	font-size: 0.875rem;
+	letter-spacing: 0.04em;
+	color: var(--accent);
+}
+
+/* El JSX usa un <br /> para separar las dos líneas de contacto: en flex el <br>
+	sería un item más y no rompería. Bloque + salto real. */
+.cv-contact {
+	display: block;
+	margin-top: 0.85rem;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	line-height: 1.6;
+	color: var(--text-muted);
+}
+
+.cv-section {
+	margin-top: 1.75rem;
+}
+
+.cv-section h2 {
+	padding-bottom: 0.45rem;
+	margin-bottom: 0.9rem;
+	border-bottom: 1px solid var(--border);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.cv-section > p {
+	max-width: 70ch;
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+.cv-projects {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 1rem;
+}
+
+.cv-projects li {
+	padding-bottom: 0.8rem;
+	border-bottom: 1px dashed var(--border);
+}
+
+.cv-projects li:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.cv-project-title {
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.cv-project-title .cv-stack {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0.03em;
+	color: var(--text-muted);
+}
+
+.cv-project-summary {
+	margin-top: 0.2rem;
+	font-size: 0.9375rem;
+	line-height: 1.6;
+	color: var(--text-muted);
+}
+
+.cv-stack-list {
+	margin: 0;
+	display: grid;
+	gap: 0.65rem;
+}
+
+.cv-stack-row {
+	display: grid;
+	grid-template-columns: 200px 1fr;
+	gap: 0.5rem 1.25rem;
+	align-items: baseline;
+}
+
+.cv-stack-row dt {
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	letter-spacing: 0.04em;
+	color: var(--text-muted);
+}
+
+.cv-stack-row dd {
+	font-size: 0.9375rem;
+	line-height: 1.55;
+}
+
+.cv-plain-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.55rem;
+}
+
+.cv-plain-list li {
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+	.cv-stack-row {
+		grid-template-columns: 1fr;
+		gap: 0.25rem;
+	}
+}
+
+/* ─── Impresión: negro sobre blanco, sin acentos ni bordes ───────────────── */
+@media print {
+	@page {
+		margin: 2cm;
+	}
+
+	:root,
+	[data-theme="dark"] {
+		color-scheme: light;
+		--bg: #FFFFFF;
+		--surface: #FFFFFF;
+		--text: #111111;
+		--text-muted: #333333;
+		--border: #444444;
+		--accent: #111111;
+		--accent-strong: #111111;
+		--accent-contrast: #FFFFFF;
+		--ok: #111111;
+		--warn: #111111;
+		--muted-dot: #333333;
+	}
+
+	body {
+		background-color: #FFFFFF;
+		color: #111111;
+		font-size: 10.5pt;
+		line-height: 1.5;
+	}
+
+	.no-print,
+	.site-header,
+	.site-footer,
+	.cv-toolbar,
+	.skip-link,
+	footer {
+		display: none !important;
+	}
+
+	main {
+		min-height: 0;
+	}
+
+	.page {
+		padding-block: 0;
+	}
+
+	.container,
+	.cv-sheet {
+		width: 100%;
+		max-width: 100%;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background-color: #FFFFFF;
+		color: #111111;
+	}
+
+	.cv-role,
+	.cv-section h2,
+	.cv-stack-row dt,
+	.cv-contact,
+	.cv-project-title .cv-stack,
+	.cv-project-summary {
+		color: #111111;
+	}
+
+	a {
+		color: #111111;
+		text-decoration: none;
+	}
+}

@@ -1,0 +1,125 @@
+/* ─── Footer ──────────────────────────────────────────────────────────────── */
+/* Antes había un bloque `footer .container { display:flex }` que ponía
+	.footer-grid y .footer-bottom uno al lado del otro. Se eliminó. */
+.site-footer {
+	border-top: 1px solid var(--border);
+	background-color: var(--surface);
+	padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+	margin-top: 2rem;
+	color: var(--text-muted);
+	transition: background-color var(--transition), border-color var(--transition);
+}
+
+.footer-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+	gap: 2.5rem 3rem;
+	align-items: start;
+}
+
+.footer-title {
+	margin-top: 0.5rem;
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 3.5vw, 2rem);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+	color: var(--text);
+}
+
+.footer-sub {
+	margin-top: 0.75rem;
+	max-width: 44ch;
+	font-family: var(--font-body);
+	font-size: 0.9375rem;
+	line-height: 1.6;
+	color: var(--text-muted);
+}
+
+.footer-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin-top: 1.5rem;
+}
+
+.footer-links {
+	display: grid;
+	gap: 0.625rem;
+}
+
+.footer-links .eyebrow {
+	margin-top: 0.75rem;
+}
+
+.footer-links .eyebrow:first-child {
+	margin-top: 0;
+}
+
+.footer-links ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+}
+
+.footer-links li {
+	border-bottom: 1px dashed var(--border);
+}
+
+.footer-links li:last-child {
+	border-bottom: 0;
+}
+
+.footer-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	padding-block: 0.25rem;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	letter-spacing: 0.04em;
+	color: var(--text);
+	text-decoration: none;
+	transition: color var(--transition);
+}
+
+.footer-links a:hover {
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.footer-bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+	margin-top: 2.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--border);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.04em;
+	color: var(--text-muted);
+}
+
+.footer-bottom a {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+.footer-bottom a:hover {
+	color: var(--accent-strong);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+	.footer-grid {
+		grid-template-columns: 1fr;
+		gap: 2rem;
+	}
+}

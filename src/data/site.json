@@ -1,0 +1,55 @@
+{
+	"name": "Joel Miguel Valente",
+	"role": "Desarrollador Web Full Stack",
+	"location": "Buenos Aires - Argentina",
+	"email": "joelmiguelvalente@gmail.com",
+	"org": {
+		"name": "DevBroken",
+		"github": "https://github.com/DevBroken",
+		"email": "devbrokenar@gmail.com"
+	},
+	"social": {
+		"github": "https://github.com/joelmiguelvalente",
+		"linkedin": "https://www.linkedin.com/in/joelmiguelvalente"
+	},
+	"hero": [
+		"Desarrollo interfaces con HTML, CSS, JavaScript y React, cuidando la accesibilidad y el rendimiento.",
+		"Del lado del servidor trabajo con PHP y MySQL, y también con Supabase y Firebase cuando el proyecto lo pide.",
+		"Me importa que lo que hago cargue rápido, se entienda fácil y se pueda mantener."
+	],
+	"about": [
+		"Soy autodidacta: empecé con el script PHPost y a fuerza de equivocarme aprendí patrones, metodologías y principios como DRY, SOLID y KISS (los aplicaba antes de saber sus nombres). Tuve muchos tropiezos y ganas de abandonar, pero siempre volví - y cada vuelta llegó con ideas nuevas.",
+		"Antes del boom de la IA hacía todo a mano y me llevaba mucho más tiempo; hoy, combinando lo aprendido con estas herramientas, puedo hacer sitios decentes bastante más rápido sin saltear el criterio.",
+		"Además de desarrollo web, reparo y mantengo PCs (instalación de sistemas operativos y drivers) y manejo Photoshop y Microsoft Office."
+	],
+	"services": [
+		"Cambios de diseño y rediseños visuales",
+		"Diseños responsive (mobile-first)",
+		"Optimización de código y rendimiento",
+		"Nuevas funcionalidades sobre sitios existentes",
+		"Sitios nuevos partiendo de una base creada"
+	],
+	"stack": [
+		{
+			"category": "Frontend",
+			"items": ["HTML", "CSS", "JavaScript", "React", "Astro", "Tailwind CSS"]
+		},
+		{
+			"category": "Backend & Bases de datos",
+			"items": ["PHP", "MySQL", "Firebase", "Supabase"]
+		},
+		{
+			"category": "Infraestructura & Herramientas",
+			"items": ["Git", "GitHub", "cPanel", "FTP / SFTP", "Vercel", "Netlify"]
+		},
+		{
+			"category": "Diseño & Software",
+			"items": ["Adobe Photoshop", "Microsoft Office"]
+		},
+		{
+			"category": "Hardware & Soporte",
+			"items": ["Reparación y mantenimiento de PC", "Instalación de SO y drivers"]
+		}
+	],
+	"principles": ["DRY", "SOLID", "KISS"]
+}
