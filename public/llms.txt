@@ -1,0 +1,33 @@
+# Joel Miguel Valente
+
+> Desarrollador Web Full Stack radicado en Malvinas Argentinas, Buenos Aires, Argentina. Trabaja frontend con HTML, CSS, JavaScript, React y Astro, y backend con PHP, MySQL, Supabase y Firebase. Cuida la accesibilidad, el rendimiento y el mantenimiento de lo que construye.
+
+## Portfolio
+
+- [Inicio](https://joelmiguelvalente.dev.ar/): presentación, proyectos destacados, carrusel de proyectos secundarios y stack técnico.
+- [Proyectos](https://joelmiguelvalente.dev.ar/proyectos/): índice completo de proyectos, agrupados por estado (en progreso, terminados, pausados y abandonados), con capturas y enlaces a demo y código.
+- [Sobre mí](https://joelmiguelvalente.dev.ar/sobre-mi/): trayectoria autodidacta, principios DRY, SOLID y KISS, y servicios que ofrece.
+- [CV](https://joelmiguelvalente.dev.ar/cv/): currículum imprimible con perfil, proyectos destacados, stack técnico y servicios.
+
+## Servicios
+
+- Cambios de diseño y rediseños visuales.
+- Diseños responsive (mobile-first).
+- Optimización de código y rendimiento.
+- Nuevas funcionalidades sobre sitios existentes.
+- Sitios nuevos partiendo de una base creada.
+
+## Stack técnico
+
+- Frontend: HTML, CSS, JavaScript, React, Astro, Tailwind CSS.
+- Backend y bases de datos: PHP, MySQL, Firebase, Supabase.
+- Infraestructura y herramientas: Git, GitHub, cPanel, FTP/SFTP, Vercel, Netlify.
+- Diseño y software: Adobe Photoshop, Microsoft Office.
+- Hardware y soporte: reparación y mantenimiento de PC, instalación de sistemas operativos y drivers.
+
+## Enlaces y contacto
+
+- Email: joelmiguelvalente@gmail.com
+- GitHub: https://github.com/joelmiguelvalente
+- LinkedIn: https://www.linkedin.com/in/joelmiguelvalente
+- Organización DevBroken: https://github.com/DevBroken
