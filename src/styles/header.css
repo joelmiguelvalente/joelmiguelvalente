@@ -8,6 +8,13 @@
 	transition: background-color var(--transition), border-color var(--transition);
 }
 
+/* En el inicio el header flota sobre el hero: así el desarme del navbar no
+   empuja el contenido al cambiar de alto. En el resto de rutas sigue sticky. */
+.site-header[data-home="true"] {
+	position: fixed;
+	inset: 0 0 auto;
+}
+
 .header-inner {
 	display: flex;
 	align-items: center;
@@ -202,4 +209,126 @@
 	.theme-toggle-text {
 		display: none;
 	}
+}
+
+/* ─── Header disperso sobre el hero ─────────────────────────────────────────
+   Antes del scroll no hay barra: las palabras, las redes y el botón de tema
+   flotan sobre el hero. --dock (0 a 1, seteado desde JS según el scroll) las
+   devuelve de a poco a su lugar. El layout de los ítems no cambia entre
+   estados (los chips son ::before), así las posiciones medidas por JS siguen
+   siendo válidas. */
+
+.site-header[data-home="true"] {
+	position: fixed;
+	inset: 0 0 auto;
+	background-color: transparent;
+	border-bottom-color: transparent;
+	pointer-events: none;
+}
+
+/* La barra sólida aparece cuando el armado terminó. */
+.site-header[data-home="true"]::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: var(--bg);
+	border-bottom: 1px solid var(--border);
+	opacity: 0;
+	transition: opacity 140ms ease;
+}
+
+:root[data-docked="true"] .site-header[data-home="true"]::before {
+	opacity: 1;
+}
+
+.site-header[data-home="true"] .header-inner {
+	pointer-events: none;
+}
+
+.site-header[data-home="true"] .brand {
+	position: relative;
+	pointer-events: none;
+}
+
+.brand-ghost {
+	display: inline-flex;
+	align-items: center;
+}
+
+.site-header[data-home="true"] .brand-ghost {
+	visibility: hidden;
+}
+
+.site-header[data-home="true"] .brand-live {
+	position: absolute;
+	inset: 0;
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+	pointer-events: auto;
+}
+
+.site-header[data-home="true"] .site-nav a {
+	position: relative;
+}
+
+/* Cada pieza tiene su propio progreso: arranca un poco después que la
+   anterior, así el navbar se arma en cascada y no de un golpe. */
+.site-header[data-home="true"] [data-scatter-item] {
+	--p: clamp(0, calc((var(--dock, 1) - var(--stagger, 0)) * 1.68), 1);
+	transform:
+		translate3d(
+			calc(var(--tx, 0px) * (1 - var(--p))),
+			calc(var(--ty, 0px) * (1 - var(--p))),
+			0
+		)
+		rotate(calc(var(--rot, 0deg) * (1 - var(--p))));
+	pointer-events: auto;
+	will-change: transform;
+	opacity: 0;
+}
+
+/* Se muestran de una vez cuando los anclajes ya fueron medidos: sin fade. */
+.site-header[data-home="true"][data-ready="true"] [data-scatter-item] {
+	opacity: 1;
+}
+
+.site-header[data-home="true"] .site-nav a {
+	color: var(--text);
+}
+
+:root[data-docked="true"] .site-header[data-home="true"] .site-nav a {
+	color: var(--text-muted);
+}
+
+.site-header[data-home="true"] .site-nav a::after {
+	opacity: 0;
+}
+
+:root[data-docked="true"] .site-header[data-home="true"] .site-nav a::after {
+	opacity: 1;
+}
+
+.site-header[data-home="true"] .site-nav a::before,
+.site-header[data-home="true"] .icon-link::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	border-radius: 999px;
+	background-color: var(--bg);
+	opacity: 1;
+	transition: opacity 140ms ease, background-color var(--transition);
+}
+
+/* Mientras la navegación está flotando no se dibuja ni borde ni fondo:
+   las piezas quedan como texto e íconos sueltos. Al acoplarse vuelve el
+   estilo normal del navbar. */
+:root:not([data-docked="true"]) .site-header[data-home="true"] .theme-toggle {
+	border-color: transparent;
+	background-color: transparent;
+}
+
+:root:not([data-docked="true"]) .site-header[data-home="true"] .site-nav a:hover {
+	color: var(--accent);
 }
