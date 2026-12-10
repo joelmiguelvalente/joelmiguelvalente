@@ -1,23 +1,86 @@
 /* ─── Héroe ───────────────────────────────────────────────────────────────── */
 .hero {
-	padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2.5rem, 6vw, 4rem);
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 100vh;
+	min-height: 100dvh;
+	padding-block: calc(var(--header-h) + 7rem) 7rem;
+}
+
+.hero-inner {
+	position: relative;
+	z-index: 2;
+	width: min(100% - 2.5rem, 1120px);
+	margin-inline: auto;
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+	align-items: center;
+	gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+/* Capa de anclajes: el header disperso se muda acá y vos decidís por CSS
+   dónde cae cada pieza en cada breakpoint. */
+.hero-scatter {
+	position: absolute;
+	inset: var(--header-h) 0 0;
+	z-index: 1;
+	pointer-events: none;
+}
+
+.hero-scatter > span {
+	position: absolute;
+	width: 0;
+	height: 0;
+}
+
+/* Mobile: la nube de piezas ocupa el techo del hero en cuatro filas. Los
+   offsets son fijos (no porcentajes) para que no se estire si el hero crece. */
+.hero-scatter > [data-scatter-anchor="w1"] { left: 15%; top: 1rem; }
+.hero-scatter > [data-scatter-anchor="w2"] { left: 55%; top: 1rem; }
+.hero-scatter > [data-scatter-anchor="w3"] { left: 85%; top: 1rem; }
+.hero-scatter > [data-scatter-anchor="w4"] { left: 30%; top: 4.25rem; }
+.hero-scatter > [data-scatter-anchor="w5"] { left: 70%; top: 4.25rem; }
+.hero-scatter > [data-scatter-anchor="i1"] { left: 12%; top: 7.5rem; }
+.hero-scatter > [data-scatter-anchor="t1"] { left: 50%; top: 7.5rem; }
+.hero-scatter > [data-scatter-anchor="i2"] { left: 88%; top: 7.5rem; }
+.hero-scatter > [data-scatter-anchor="i3"] { left: 30%; top: 10.75rem; }
+.hero-scatter > [data-scatter-anchor="i4"] { left: 70%; top: 10.75rem; }
+
+.hero-copy {
+	max-width: 34rem;
+}
+
+.hero-badge {
+	margin-bottom: 1.15rem;
 }
 
 .hero-title {
-	margin-top: 0.65rem;
+	position: relative;
 	font-family: var(--font-display);
-	font-size: clamp(2.4rem, 7vw, 3.6rem);
+	font-size: clamp(2.7rem, 6.2vw, 4.6rem);
 	font-weight: 600;
-	line-height: 1.12;
-	letter-spacing: -0.03em;
-	max-width: 18ch;
+	line-height: 1.06;
+	letter-spacing: -0.035em;
+	max-width: 12ch;
+}
+
+.hero-title-ghost {
+	display: block;
+	visibility: hidden;
+}
+
+.hero-title-live {
+	position: absolute;
+	inset: 0;
+	display: block;
 }
 
 .hero-location {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
-	margin-top: 1rem;
+	margin-top: 1.15rem;
 	min-height: 24px;
 	font-family: var(--font-mono);
 	font-size: 0.8125rem;
@@ -25,23 +88,12 @@
 	color: var(--text-muted);
 }
 
-.hero-lead {
+.hero-sub {
 	margin-top: 1.5rem;
-	display: grid;
-	gap: 1rem;
-}
-
-.hero-lead p {
-	max-width: 62ch;
+	max-width: 46ch;
 	color: var(--text-muted);
+	font-size: clamp(1rem, 1.35vw, 1.125rem);
 	line-height: 1.65;
-}
-
-.hero-lead p:first-child {
-	color: var(--text);
-	font-size: 1.125rem;
-	font-weight: 400;
-	line-height: 1.6;
 }
 
 .hero-ctas {
@@ -49,5 +101,162 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.875rem;
-	margin-top: 2rem;
+	margin-top: 1.9rem;
+}
+
+/* ─── Mazo de proyectos destacados ─────────────────────────────────────────── */
+.hero-deck {
+	margin: 0;
+	min-width: 0;
+	width: 100%;
+	max-width: 540px;
+	justify-self: end;
+}
+
+.deck-stage {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	margin: 1.7rem 3rem 0 0;
+}
+
+.deck-card {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-ui);
+	background-color: var(--surface);
+	transform-origin: center center;
+}
+
+.deck-card[data-front="false"] .deck-shot {
+	filter: brightness(0.94) saturate(0.9);
+}
+
+.deck-shot {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top center;
+}
+
+.deck-fallback {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	font-size: 1.5rem;
+	letter-spacing: 0.2em;
+	color: var(--text-muted);
+}
+
+.deck-card-tag {
+	position: absolute;
+	left: 0.6rem;
+	bottom: 0.6rem;
+	max-width: calc(100% - 1.2rem);
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	padding: 0.12rem 0.4rem;
+	background-color: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-tag);
+	font-size: 0.62rem;
+	color: var(--text);
+}
+
+.deck-meta {
+	display: grid;
+	gap: 0.4rem;
+	margin-top: 1.6rem;
+}
+
+.deck-meta-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.deck-title {
+	font-family: var(--font-display);
+	font-size: clamp(1.15rem, 2vw, 1.35rem);
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+}
+
+.deck-stack {
+	font-size: 0.7rem;
+	letter-spacing: 0.03em;
+	color: var(--text-muted);
+}
+
+.deck-dots {
+	display: flex;
+	align-items: center;
+	gap: 0.15rem;
+}
+
+/* Punto visual de 8px con área táctil de 28px. */
+.deck-dot {
+	width: 28px;
+	height: 28px;
+	padding: 10px;
+	background-color: var(--border);
+	background-clip: content-box;
+	border-radius: 50%;
+	transition: background-color var(--transition);
+}
+
+.deck-dot:hover {
+	background-color: var(--text-muted);
+}
+
+.deck-dot[aria-pressed="true"] {
+	background-color: var(--accent);
+}
+
+/* Tablet: el hero se apila; el mazo queda a la izquierda y el copy arriba. */
+@media (max-width: 900px) {
+	.hero-inner {
+		grid-template-columns: 1fr;
+		gap: 2.5rem;
+	}
+
+	.hero-copy {
+		max-width: 40rem;
+	}
+
+	.hero-deck {
+		justify-self: stretch;
+		max-width: 34rem;
+	}
+}
+
+@media (max-width: 719px) {
+	.hero {
+		align-items: flex-start;
+		padding-block: calc(var(--header-h) + 13.5rem) 7rem;
+	}
+
+
+	.hero-title {
+		font-size: clamp(2.4rem, 11vw, 3.1rem);
+		max-width: 11ch;
+	}
+
+	.hero-deck {
+		max-width: none;
+	}
+
+	.deck-stage {
+		margin: 1.3rem 2.25rem 0 0;
+	}
+
+	.deck-meta {
+		margin-top: 1.3rem;
+	}
 }

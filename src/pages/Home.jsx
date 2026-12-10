@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { getSite } from '@services/site.js';
 import { listFeaturedProjects, listSecondaryProjects } from '@services/projects.js';
@@ -8,6 +8,7 @@ import ProjectLinks from '@components/ProjectLinks.jsx';
 import StatusBadge from '@components/StatusBadge.jsx';
 import Shot from '@components/Shot.jsx';
 import Coverflow from '@components/Coverflow.jsx';
+import Hero from '@components/Hero.jsx';
 //
 import '@styles/home.css';
 
@@ -23,19 +24,7 @@ export default function Home() {
 
 	return (
 		<>
-			{/* Hero */}
-			<section className="container hero" aria-labelledby="hero-title">
-				<p className="eyebrow">// Desarrollador <span className="brand-accent">Web Full Stack</span></p>
-				<h1 id="hero-title" className="hero-title">Joel Miguel Valente<span className="accent-dot">.</span></h1>
-				<p className="hero-location"><MapPin size={15} aria-hidden="true" /> {site.location}</p>
-				<div className="hero-lead">
-					{site.hero.map((line) => <p key={line.slice(0, 24)}>{line}</p>)}
-				</div>
-				<div className="hero-ctas">
-					<Link className="btn btn-primary" to="/proyectos">Ver proyectos <ArrowRight size={18} aria-hidden="true" /></Link>
-					<Link className="btn btn-ghost" to="/sobre-mi">Sobre mí</Link>
-				</div>
-			</section>
+			<Hero site={site} projects={featured} />
 
 			{/* 01 · Proyectos destacados */}
 			<section className="section" aria-labelledby="sec-destacados">
