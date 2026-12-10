@@ -239,9 +239,12 @@
 @media (max-width: 719px) {
 	.hero {
 		align-items: flex-start;
-		padding-block: calc(var(--header-h) + 13.5rem) 7rem;
+		padding-block: calc(var(--header-h) + 4.5rem) 6rem;
 	}
 
+	.hero-scatter {
+		display: none;
+	}
 
 	.hero-title {
 		font-size: clamp(2.4rem, 11vw, 3.1rem);

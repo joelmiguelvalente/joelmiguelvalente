@@ -211,6 +211,135 @@
 	}
 }
 
+/* ─── Menú colapsable y redes flotantes (mobile) ──────────────────────────── */
+.menu-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--radius-ui);
+	background-color: transparent;
+	color: var(--text);
+	transition: background-color var(--transition), color var(--transition);
+}
+
+.menu-toggle:hover {
+	background-color: var(--surface);
+	color: var(--accent);
+}
+
+.site-header[data-home="true"] .theme-toggle,
+.site-header[data-home="true"] .menu-toggle,
+.site-header[data-home="true"] .mobile-nav {
+	pointer-events: auto;
+}
+
+.mobile-nav {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	z-index: 5;
+	padding: 0.35rem 1rem 0.85rem;
+	background-color: var(--bg);
+	border-bottom: 1px solid var(--border);
+	pointer-events: auto;
+}
+
+.mobile-nav:not([hidden]) {
+	display: grid;
+}
+
+.mobile-nav a {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	padding-inline: 0.25rem;
+	border-bottom: 1px solid var(--border);
+	border-radius: var(--radius-ui);
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--text-muted);
+	transition: color var(--transition);
+}
+
+.mobile-nav a:last-child {
+	border-bottom: 0;
+}
+
+.mobile-nav a:hover,
+.mobile-nav a.active,
+.mobile-nav a[aria-current="page"] {
+	color: var(--text);
+}
+
+.social-fab {
+	position: fixed;
+	right: 1rem;
+	bottom: 1rem;
+	z-index: 90;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.5rem;
+}
+
+.social-fab-menu {
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.4rem;
+}
+
+.social-fab-menu:not([hidden]) {
+	display: flex;
+}
+
+.social-fab-link,
+.social-fab-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background-color: var(--surface);
+	color: var(--text);
+	transition: background-color var(--transition), color var(--transition);
+}
+
+.social-fab-link {
+	width: 44px;
+	height: 44px;
+}
+
+.social-fab-toggle {
+	width: 48px;
+	height: 48px;
+	background-color: var(--accent);
+	color: var(--accent-contrast);
+}
+
+.social-fab-toggle:hover {
+	background-color: var(--accent-strong);
+}
+
+.social-fab-link:hover {
+	background-color: var(--border);
+}
+
+.social-fab-link img {
+	width: 20px;
+	height: 20px;
+	object-fit: contain;
+}
+
+[data-theme="dark"] .social-fab-link img[src*="github"] {
+	filter: invert(1);
+}
+
 /* ─── Header disperso sobre el hero ─────────────────────────────────────────
    Antes del scroll no hay barra: las palabras, las redes y el botón de tema
    flotan sobre el hero. --dock (0 a 1, seteado desde JS según el scroll) las
