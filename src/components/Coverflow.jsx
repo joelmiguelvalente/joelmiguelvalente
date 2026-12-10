@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react';
 import Swiper from 'swiper';
-import { EffectCoverflow, Navigation, Pagination, Keyboard, A11y } from 'swiper/modules';
+import { EffectCoverflow, Navigation, Keyboard, A11y } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 
 /** Slider "coverflow" con loop infinito para el índice secundario de proyectos. */
 export default function Coverflow({ children, label }) {
@@ -15,7 +14,7 @@ export default function Coverflow({ children, label }) {
 		if (!el) return undefined;
 		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const swiper = new Swiper(el, {
-			modules: [EffectCoverflow, Navigation, Pagination, Keyboard, A11y],
+			modules: [EffectCoverflow, Navigation, Keyboard, A11y],
 			effect: 'coverflow',
 			grabCursor: true,
 			centeredSlides: true,
@@ -33,10 +32,6 @@ export default function Coverflow({ children, label }) {
 			navigation: {
 				prevEl: el.querySelector('.coverflow-prev'),
 				nextEl: el.querySelector('.coverflow-next'),
-			},
-			pagination: {
-				el: el.querySelector('.coverflow-pagination'),
-				clickable: true,
 			},
 			a11y: {
 				containerMessage: 'Carrusel de proyectos. Usá las flechas para navegar.',
@@ -57,7 +52,6 @@ export default function Coverflow({ children, label }) {
 				<button type="button" className="coverflow-nav coverflow-next" aria-label="Proyecto siguiente">
 					<span aria-hidden="true">→</span>
 				</button>
-				<div className="coverflow-pagination" />
 			</div>
 		</div>
 	)
