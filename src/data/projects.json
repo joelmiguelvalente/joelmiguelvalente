@@ -183,7 +183,7 @@
 		"year": null,
 		"status": "pausado",
 		"featured": false,
-		"summary": "«Long Term Support»… o «Lo Terminaré? Si». Mantenimiento casi completo del original, actualizado y funcional: seguridad, compatibilidad y limpieza de código legado.",
+		"summary": "\"LTS = Lo Terminaré? Si\". Mantenimiento casi completo del original, actualizado y funcional: seguridad, compatibilidad y limpieza de código legado.",
 		"solution": "Estrategia de mantenimiento: conservar comportamiento, modernizar por dentro.",
 		"stack": ["PHP", "MySQL", "PHPost"],
 		"url": null,
