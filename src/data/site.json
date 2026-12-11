@@ -18,8 +18,8 @@
 		"Me importa que lo que hago cargue rápido, se entienda fácil y se pueda mantener."
 	],
 	"about": [
-		"Soy autodidacta: empecé con el script PHPost y a fuerza de equivocarme aprendí patrones, metodologías y principios como DRY, SOLID y KISS (los aplicaba antes de saber sus nombres). Tuve muchos tropiezos y ganas de abandonar, pero siempre volví - y cada vuelta llegó con ideas nuevas.",
-		"Antes del boom de la IA hacía todo a mano y me llevaba mucho más tiempo; hoy, combinando lo aprendido con estas herramientas, puedo hacer sitios decentes bastante más rápido sin saltear el criterio.",
+		"Empecé con el script PHPost y construí desde ahí una base sólida de patrones, metodologías y principios como DRY, SOLID y KISS, que aplicaba antes de saber sus nombres. Ese recorrido me dio criterio para resolver problemas de raíz y mantener el código simple y sostenible.",
+		"Combino fundamentos sólidos de arquitectura con flujos asistidos por IA para acelerar entregas sin comprometer la calidad del código: sitios rápidos, escalables y bien estructurados, sin saltear el criterio.",
 		"Además de desarrollo web, reparo y mantengo PCs (instalación de sistemas operativos y drivers) y manejo Photoshop y Microsoft Office."
 	],
 	"services": [

@@ -30,14 +30,6 @@ const SOCIAL_LINKS = [
 		external: true,
 	},
 	{
-		id: 'social-devbroken',
-		href: 'https://github.com/DevBroken',
-		label: 'Organización GitHub DevBroken (se abre en una pestaña nueva)',
-		alt: 'Organización GitHub DevBroken',
-		icon: 'brand/github.svg',
-		external: true,
-	},
-	{
 		id: 'social-linkedin',
 		href: 'https://www.linkedin.com/in/joelmiguelvalente',
 		label: 'LinkedIn de Joel Miguel Valente (se abre en una pestaña nueva)',

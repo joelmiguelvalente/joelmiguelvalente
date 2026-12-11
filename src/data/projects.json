@@ -5,7 +5,7 @@
 		"year": null,
 		"status": "activo",
 		"featured": true,
-		"summary": "Motor de comunidad basado en PHPost, llevado bastante más allá del original: incluye una tienda de plugins, mods, themes y pages (aún inestables, pero funcionales) y un ecosistema propio de extensiones. Sobrevivió a la crítica de que «nunca termino nada» y hoy es mi proyecto insignia.",
+		"summary": "Plataforma modular de comunidad basada en PHPost, con sistema de plugins, temas y tienda integrada, y un ecosistema propio de extensiones instalables y actualizables. Hoy es mi proyecto insignia.",
 		"solution": "Arquitectura de extensiones instalables/actualizables, con un verificador de integridad SHA-256 en el lado del cliente.",
 		"stack": ["PHP", "MySQL", "PHPost", "JavaScript"],
 		"url": "https://bigbang.infinityfree.me/",

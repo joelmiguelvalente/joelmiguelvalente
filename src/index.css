@@ -625,6 +625,50 @@ main {
 	color: var(--text-muted);
 }
 
+.archivo-toggle {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	width: 100%;
+	padding: 0;
+	background: none;
+	border: 0;
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	color: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.archivo-toggle:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+	border-radius: var(--radius-ui);
+}
+
+.archivo-chevron {
+	margin-left: auto;
+	flex-shrink: 0;
+	transition: transform var(--transition);
+}
+
+.archivo-chevron.abierta {
+	transform: rotate(180deg);
+}
+
+.archivo-note {
+	margin-top: 1rem;
+	max-width: 62ch;
+	color: var(--text-muted);
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+.archivo-group {
+	margin-top: 2rem;
+}
+
 .project-index {
 	list-style: none;
 	margin: 0;

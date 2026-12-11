@@ -13,7 +13,7 @@ export default function SobreMi() {
 	return (
 		<section className="container page" aria-labelledby="sobre-title">
 			<p className="eyebrow">// Sobre mí</p>
-			<h1 id="sobre-title" className="page-title">Autodidacta,<br />a fuerza de tropiezos<span className="accent-dot">.</span></h1>
+			<h1 id="sobre-title" className="page-title">Desarrollador Full Stack<br />enfocado en código limpio y soluciones prácticas<span className="accent-dot">.</span></h1>
 
 			<div className="prose">
 				{site.about.map((paragraph) => <p key={paragraph.slice(0, 32)}>{paragraph}</p>)}
