@@ -39,6 +39,19 @@
 		"org": "DevBroken"
 	},
 	{
+		"id": "exlibris",
+		"title": "ExLibris",
+		"year": null,
+		"status": "activo",
+		"featured": false,
+		"summary": "Diario de lectura personal: biblioteca por estado (pendientes, leyendo y leídos), colecciones, cronómetro de sesiones, avance por página/capítulo, notas y frases destacadas por unidad, calificación con estrellas y calendario de lectura. Incluye login opcional por cuenta y una demo pública sin conexión a base de datos.",
+		"solution": "Astro 7 con React como isla y Neon Postgres vía API propia del servidor; la DATABASE_URL es secreto de servidor (astro:env) y con Neon Auth cada cuenta tiene su biblioteca aislada.",
+		"stack": ["Astro", "React", "TypeScript", "Neon Postgres"],
+		"url": "https://demo-exlibris.vercel.app/",
+		"repo": "https://github.com/DevBroken/exlibris",
+		"org": "DevBroken"
+	},
+	{
 		"id": "devshop",
 		"title": "DevShop",
 		"year": null,
