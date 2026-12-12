@@ -194,6 +194,8 @@ main {
 	font-weight: 600;
 	line-height: 1.12;
 	letter-spacing: -0.03em;
+	text-wrap: pretty;
+	text-wrap: balance;
 }
 
 .page-intro {
