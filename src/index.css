@@ -382,6 +382,9 @@ main {
 .shot {
 	display: block;
 	width: 100%;
+	/* Sin esto, en contextos flex el atributo height manda en el sizing
+	   intrínseco y la imagen sale con su alto natural (1200px). */
+	height: auto;
 	object-fit: cover;
 	object-position: top center;
 	background-color: var(--surface);
