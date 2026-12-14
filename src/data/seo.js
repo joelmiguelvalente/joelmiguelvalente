@@ -1,5 +1,5 @@
 /** Metadatos por ruta: fuente única para el HTML estático y para el hook de React. */
-export const SITE_URL = 'https://joelmiguelvalente.dev.ar';
+export const SITE_URL = 'https://soyjoelmv.dev.ar';
 
 export const SEO_PAGES = {
 	'/': {

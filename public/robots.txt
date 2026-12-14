@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://joelmiguelvalente.dev.ar/sitemap.xml
+Sitemap: https://soyjoelmv.dev.ar/sitemap.xml
