@@ -5,7 +5,7 @@
  *
  * Lee `src/data/projects.json`, visita cada `url` (incluye las de web.archive.org),
  * oculta la barra del Wayback Machine y guarda la imagen en
- * `public/screenshots/<id>.jpg` (1280x800 @1.5x, JPEG calidad 80).
+ * `public/screenshot/<id>/<id>.jpg` (1280x800 @1.5x, JPEG calidad 80).
  *
  * No falla el proceso si una página no carga: reporta y sigue.
  * Requiere: pnpm exec playwright install chromium
@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const outDir = join(root, 'public', 'screenshots')
+const outDir = join(root, 'public', 'screenshot')
 const projects = JSON.parse(await readFile(join(root, 'src', 'data', 'projects.json'), 'utf8'))
 const targets = projects.filter((p) => p.url)
 
@@ -46,7 +46,9 @@ for (const project of targets) {
 		ignoreHTTPSErrors: true,
 	})
 	const page = await context.newPage()
-	const file = join(outDir, `${project.id}.jpg`)
+	const projectDir = join(outDir, project.id)
+	await mkdir(projectDir, { recursive: true })
+	const file = join(projectDir, `${project.id}.jpg`)
 
 	try {
 		console.log(`→ [${project.id}] ${project.url}`)
@@ -63,7 +65,7 @@ for (const project of targets) {
 		await page.waitForTimeout(SETTLE_MS)
 		await page.screenshot({ path: file, type: 'jpeg', quality: 80 })
 		results.push({ id: project.id, ok: true })
-		console.log(`  ✓ public/screenshots/${project.id}.jpg`)
+		console.log(`  ✓ public/screenshot/${project.id}/${project.id}.jpg`)
 	} catch (error) {
 		results.push({ id: project.id, ok: false, error: String(error?.message ?? error) })
 		console.warn(`  ✗ ${project.id}: ${error?.message ?? error}`)

@@ -2,7 +2,7 @@ import { assetUrl } from '@services/assetUrl.js';
 
 /**
  * Variantes responsive de las capturas (AVIF/WebP en 480/960/1440w + JPG 1200w
- * de respaldo), generadas desde los JPG 1920×1200 de public/screenshots/.
+ * de respaldo), generadas desde los JPG 1920×1200 de public/screenshot/<id>/.
  * Todas las capturas son 16:10.
  */
 export const SHOT_WIDTHS = [480, 960, 1440];

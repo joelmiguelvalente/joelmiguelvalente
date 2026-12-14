@@ -38,7 +38,7 @@ const byOrder = (a, b) =>
 
 const withShot = (p) => ({
 	...p,
-	shot: p.url ? `screenshots/${p.id}.jpg` : null,
+	shot: p.url ? `screenshot/${p.id}/${p.id}.jpg` : null,
 })
 
 /** Devuelve todos los proyectos, ordenados por estado y con ruta de captura resuelta. */

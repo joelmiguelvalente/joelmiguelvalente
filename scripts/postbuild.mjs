@@ -53,7 +53,7 @@ if (!html.includes(PRELOAD_LCP)) {
 const projects = JSON.parse(await readFile(join(root, 'src/data/projects.json'), 'utf8'));
 const firstFeatured = projects.find((p) => p.featured && p.url);
 const lcpLink = firstFeatured
-	? `<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesizes="(max-width: 719px) 85vw, 540px" imagesrcset="./screenshots/${firstFeatured.id}-480.avif 480w, ./screenshots/${firstFeatured.id}-960.avif 960w, ./screenshots/${firstFeatured.id}-1440.avif 1440w" />`
+	? `<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesizes="(max-width: 719px) 85vw, 540px" imagesrcset="./screenshot/${firstFeatured.id}/${firstFeatured.id}-480.avif 480w, ./screenshot/${firstFeatured.id}/${firstFeatured.id}-960.avif 960w, ./screenshot/${firstFeatured.id}/${firstFeatured.id}-1440.avif 1440w" />`
 	: '';
 
 // Preloads de fuentes críticas: solo en la home (mismo criterio que el LCP).
