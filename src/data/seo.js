@@ -4,7 +4,7 @@ export const SITE_URL = 'https://soyjoelmv.dev.ar';
 export const SEO_PAGES = {
 	'/': {
 		title: 'Joel Miguel Valente - Desarrollador Web Full Stack',
-		description: 'Joel Miguel Valente, desarrollador web full stack en Malvinas Argentinas, Buenos Aires. React, Astro, PHP, MySQL, Supabase y Firebase. Proyectos y CV.',
+		description: 'Joel Miguel Valente, desarrollador web full stack en Malvinas Argentinas, Buenos Aires. React, Astro, PHP y MySQL.',
 	},
 	'/proyectos': {
 		title: 'Proyectos - Joel Miguel Valente',
