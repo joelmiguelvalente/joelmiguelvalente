@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { assetUrl } from '@services/assetUrl.js';
+import { shotPicture, SHOT_W, SHOT_H } from '@services/shotSources.js';
+
+const DECK_SIZES = '(max-width: 719px) 85vw, 540px';
 
 /**
  * Mazo de tarjetas con los destacados: la de adelante muestra la captura y
@@ -53,6 +56,7 @@ export default function ProjectStack({ projects }) {
 					const pos = order.indexOf(index);
 					const position = POSITIONS[Math.min(pos, POSITIONS.length - 1)];
 					const front = pos === 0;
+					const pic = project.shot ? shotPicture(project.shot) : null;
 
 					return (
 						<motion.figure
@@ -66,12 +70,20 @@ export default function ProjectStack({ projects }) {
 							aria-hidden={front ? undefined : 'true'}
 						>
 							{project.shot ? (
-								<img
-									className="deck-shot"
-									src={assetUrl(project.shot)}
-									alt={front ? `Captura de pantalla de ${project.title}` : ''}
-									decoding="async"
-								/>
+								<picture className="shot-picture deck-picture">
+									<source type="image/avif" srcSet={pic.avif} sizes={DECK_SIZES} />
+									<source type="image/webp" srcSet={pic.webp} sizes={DECK_SIZES} />
+									<img
+										className="deck-shot"
+										src={assetUrl(project.shot)}
+										alt={front ? `Captura de pantalla de ${project.title}` : ''}
+										width={SHOT_W}
+										height={SHOT_H}
+										decoding="async"
+										loading={front ? 'eager' : 'lazy'}
+										fetchPriority={front ? 'high' : 'low'}
+									/>
+								</picture>
 							) : (
 								<div className="deck-fallback mono" aria-hidden="true">{project.title.slice(0, 2).toUpperCase()}</div>
 							)}

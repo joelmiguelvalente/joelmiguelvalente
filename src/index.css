@@ -361,6 +361,18 @@ main {
 	background-color: var(--surface);
 }
 
+/* El <picture> ocupa el lugar de la imagen; en los contenedores con alto
+   definido (destacados e índice) hereda ese alto como antes lo hacía el img. */
+.shot-picture {
+	display: block;
+	width: 100%;
+}
+
+.featured-media .shot-picture,
+.index-shot .shot-picture {
+	height: 100%;
+}
+
 .shot-fallback {
 	display: flex;
 	align-items: center;
