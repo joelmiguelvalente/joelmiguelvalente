@@ -44,10 +44,30 @@ const aplicarSeo = (source, key) => {
 	].reduce((acc, [regex, value, label]) => replaceOnce(acc, regex, value, label), source);
 };
 
+// Preload de la captura del frente del mazo (LCP de la home): el primer
+// destacado con shot, derivado igual que en src/services/projects.js.
+const PRELOAD_LCP = '<!-- PRELOAD-LCP -->';
+if (!html.includes(PRELOAD_LCP)) {
+	throw new Error('Falta la marca PRELOAD-LCP en index.html');
+}
+const projects = JSON.parse(await readFile(join(root, 'src/data/projects.json'), 'utf8'));
+const firstFeatured = projects.find((p) => p.featured && p.url);
+const lcpLink = firstFeatured
+	? `<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesizes="(max-width: 719px) 85vw, 540px" imagesrcset="./screenshots/${firstFeatured.id}-480.avif 480w, ./screenshots/${firstFeatured.id}-960.avif 960w, ./screenshots/${firstFeatured.id}-1440.avif 1440w" />`
+	: '';
+
+// Preloads de fuentes críticas: solo en la home (mismo criterio que el LCP).
+const PRELOAD_FONTS = '<!-- PRELOAD-FONTS -->';
+if (!html.includes(PRELOAD_FONTS)) {
+	throw new Error('Falta la marca PRELOAD-FONTS en index.html');
+}
+const fontsLink =
+	'<link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/space-grotesk-600.woff2" />\n\t<link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/public-sans-variable.woff2" />';
+
 // Home y fallback: el normalizador de barra final se conserva.
-const rootHtml = aplicarSeo(html, '/');
+const rootHtml = aplicarSeo(html.replace(PRELOAD_LCP, lcpLink).replace(PRELOAD_FONTS, fontsLink), '/');
 await writeFile(join(dist, 'index.html'), rootHtml);
-await writeFile(join(dist, '404.html'), rootHtml);
+await writeFile(join(dist, '404.html'), rootHtml.replace(lcpLink, '').replace(fontsLink, ''));
 
 // Rutas profundas: HTML estático con 200, assets relativos a ../ y sin el
 // normalizador (si no, /proyectos/ → /proyectos → /proyectos/ daría loop).
@@ -57,6 +77,8 @@ for (const key of Object.keys(SEO_PAGES).filter((k) => k !== '/')) {
 
 	const routeHtml = aplicarSeo(
 		html
+			.replace(PRELOAD_LCP, '')
+			.replace(PRELOAD_FONTS, '')
 			.replace(NORMALIZA_BARRA, '')
 			.replaceAll('./assets/', '../assets/')
 			.replaceAll('./favicon.svg', '../favicon.svg'),

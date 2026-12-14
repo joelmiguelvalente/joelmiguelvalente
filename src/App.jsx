@@ -1,13 +1,15 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router';
 import Header from '@components/Header.jsx';
 import Footer from '@components/Footer.jsx';
 import Home from '@pages/Home.jsx';
-import Proyectos from '@pages/Proyectos.jsx';
-import SobreMi from '@pages/SobreMi.jsx';
-import CV from '@pages/CV.jsx';
-import Certificados from '@pages/Certificados.jsx';
 import NotFound from '@pages/NotFound.jsx';
+
+// Rutas secundarias como chunks aparte: no compiten con la home (LCP).
+const Proyectos = lazy(() => import('@pages/Proyectos.jsx'));
+const SobreMi = lazy(() => import('@pages/SobreMi.jsx'));
+const Certificados = lazy(() => import('@pages/Certificados.jsx'));
+const CV = lazy(() => import('@pages/CV.jsx'));
 
 function ScrollToTop() {
 	const { pathname } = useLocation();
@@ -34,14 +36,16 @@ export default function App() {
 			<SkipLink />
 			<Header />
 			<main id="contenido" tabIndex={-1}>
-				<Routes>
-					<Route path="/" element={<Home />} />
-					<Route path="/proyectos" element={<Proyectos />} />
-					<Route path="/sobre-mi" element={<SobreMi />} />
-					<Route path="/certificados" element={<Certificados />} />
-					<Route path="/cv" element={<CV />} />
-					<Route path="*" element={<NotFound />} />
-				</Routes>
+				<Suspense fallback={null}>
+					<Routes>
+						<Route path="/" element={<Home />} />
+						<Route path="/proyectos" element={<Proyectos />} />
+						<Route path="/sobre-mi" element={<SobreMi />} />
+						<Route path="/certificados" element={<Certificados />} />
+						<Route path="/cv" element={<CV />} />
+						<Route path="*" element={<NotFound />} />
+					</Routes>
+				</Suspense>
 			</main>
 			<Footer />
 		</BrowserRouter>

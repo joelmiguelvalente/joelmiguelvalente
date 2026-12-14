@@ -1,3 +1,29 @@
+/* Fuentes autoalojadas (subsets latin variables descargados de Google Fonts):
+   sin pedidos a terceros en la ruta crítica. */
+@font-face {
+	font-family: 'Space Grotesk';
+	src: url('../fonts/space-grotesk-600.woff2') format('woff2');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Public Sans';
+	src: url('../fonts/public-sans-variable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono';
+	src: url('../fonts/jetbrains-mono-variable.woff2') format('woff2');
+	font-weight: 100 800;
+	font-style: normal;
+	font-display: swap;
+}
+
 *, *::before, *::after {
 	box-sizing: border-box;
 }

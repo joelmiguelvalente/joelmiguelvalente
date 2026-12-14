@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { getSite } from '@services/site.js';
@@ -7,8 +8,11 @@ import { useDocumentTitle } from '@hooks/useDocumentTitle.js';
 import ProjectLinks from '@components/ProjectLinks.jsx';
 import StatusBadge from '@components/StatusBadge.jsx';
 import Shot from '@components/Shot.jsx';
-import Coverflow from '@components/Coverflow.jsx';
 import Hero from '@components/Hero.jsx';
+
+// Swiper (coverflow) va bajo el fold: se carga como chunk aparte para no
+// competir con el hero en la ruta crítica.
+const Coverflow = lazy(() => import('@components/Coverflow.jsx'));
 //
 import '@styles/home.css';
 
@@ -69,6 +73,7 @@ export default function Home() {
 						<Link className="section-link" to="/proyectos">Ver los {secondary.length} <ArrowRight size={14} aria-hidden="true" /></Link>
 					</div>
 
+					<Suspense fallback={<div className="coverflow-wrap" style={{ minHeight: '22rem' }} aria-hidden="true" />}>
 					<Coverflow label="Carrusel de proyectos secundarios">
 						{secondary.map((project) => (
 							<div key={project.id} className="swiper-slide">
@@ -90,6 +95,7 @@ export default function Home() {
 							</div>
 						))}
 					</Coverflow>
+					</Suspense>
 				</div>
 			</section>
 
