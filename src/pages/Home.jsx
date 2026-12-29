@@ -2,11 +2,12 @@ import { Suspense, lazy } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { getSite } from '@services/site.js';
-import { listFeaturedProjects, listSecondaryProjects } from '@services/projects.js';
+import { aiAssistedLabel, listFeaturedProjects, listSecondaryProjects } from '@services/projects.js';
 import { useService } from '@hooks/useService.js';
 import { useDocumentTitle } from '@hooks/useDocumentTitle.js';
 import ProjectLinks from '@components/ProjectLinks.jsx';
 import StatusBadge from '@components/StatusBadge.jsx';
+import AiBadge from '@components/AiBadge.jsx';
 import Shot from '@components/Shot.jsx';
 import Hero from '@components/Hero.jsx';
 
@@ -44,11 +45,13 @@ export default function Home() {
 							<article key={project.id} className="featured-item" aria-labelledby={`destacado-${project.id}`}>
 								<a className="featured-media" href={project.url ?? project.repo} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
 									<Shot project={project} sizes="(max-width: 720px) 100vw, 280px" />
+									{project.aiAssisted && <AiBadge note={project.aiAssistedNote} />}
 								</a>
 								<div className="featured-body">
 									<div className="featured-meta">
 										<StatusBadge status={project.status} />
 										<span className="mono muted">{project.year ? `c. ${project.year}` : 'en curso'}</span>
+										{project.aiAssisted && <span className="sr-only">{aiAssistedLabel(project)}</span>}
 									</div>
 									<h3 id={`destacado-${project.id}`} className="featured-title">{project.title}</h3>
 									<p className="featured-summary">{project.summary}</p>
@@ -83,9 +86,11 @@ export default function Home() {
 									) : (
 										<Shot project={project} className="slide-shot" />
 									)}
+									{project.aiAssisted && <AiBadge note={project.aiAssistedNote} />}
 									<div className="slide-body">
 										<div className="slide-meta">
 											<StatusBadge status={project.status} />
+											{project.aiAssisted && <span className="sr-only">{aiAssistedLabel(project)}</span>}
 										</div>
 										<h3 className="slide-title">{project.title}</h3>
 										<p className="slide-stack">{project.stack.join(' · ')}</p>

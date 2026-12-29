@@ -421,6 +421,25 @@ main {
 	height: 100%;
 }
 
+/* Badge flotante sobre la captura: mismo tratamiento que .deck-card-tag. */
+.ai-badge {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	z-index: 2;
+	padding: 0.18rem 0.4rem;
+	background-color: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-tag);
+	font-size: 0.625rem;
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text);
+	pointer-events: none;
+}
+
 /* ─── Proyectos destacados ─── */
 .featured-list {
 	display: grid;
@@ -441,6 +460,7 @@ main {
 }
 
 .featured-media {
+	position: relative;
 	display: block;
 	background-color: var(--surface);
 	border: 1px solid var(--border);
@@ -789,6 +809,7 @@ main {
 
 /* En /proyectos es un <a> con un <img class="shot"> (o fallback) adentro. */
 .index-shot {
+	position: relative;
 	display: block;
 	width: 220px;
 	aspect-ratio: 16 / 10;
@@ -844,6 +865,7 @@ main {
 }
 
 .slide-card {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	height: 100%;

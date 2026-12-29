@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import AiBadge from '@components/AiBadge.jsx';
 import { assetUrl } from '@services/assetUrl.js';
+import { aiAssistedLabel } from '@services/projects.js';
 import { shotPicture, SHOT_W, SHOT_H } from '@services/shotSources.js';
 
 const DECK_SIZES = '(max-width: 719px) 85vw, 540px';
@@ -87,6 +89,7 @@ export default function ProjectStack({ projects }) {
 							) : (
 								<div className="deck-fallback mono" aria-hidden="true">{project.title.slice(0, 2).toUpperCase()}</div>
 							)}
+							{project.aiAssisted && <AiBadge note={project.aiAssistedNote} />}
 							<figcaption className="deck-card-tag mono" aria-hidden="true">
 								{String(index + 1).padStart(2, '0')} · {project.title}
 							</figcaption>
@@ -98,6 +101,7 @@ export default function ProjectStack({ projects }) {
 			<div className="deck-meta">
 				<div className="deck-meta-head">
 					<p className="deck-title">{active.title}</p>
+					{active.aiAssisted && <span className="sr-only">{aiAssistedLabel(active)}</span>}
 
 					<div className="deck-dots" role="group" aria-label="Elegir proyecto destacado">
 						{list.map((project, index) => (

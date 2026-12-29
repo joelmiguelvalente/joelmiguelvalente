@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { ChevronDown, Search } from 'lucide-react';
-import { listProjectsByStatus } from '@services/projects.js';
+import { aiAssistedLabel, listProjectsByStatus } from '@services/projects.js';
 import { useService } from '@hooks/useService.js';
 import { useDocumentTitle } from '@hooks/useDocumentTitle.js';
 import ProjectLinks from '@components/ProjectLinks.jsx';
 import StatusBadge from '@components/StatusBadge.jsx';
+import AiBadge from '@components/AiBadge.jsx';
 import Shot from '@components/Shot.jsx';
 
 // Selección visible sin abrir el archivo: los trabajos más fuertes, en este orden.
@@ -51,6 +52,7 @@ export default function Proyectos() {
 					<div className="index-title-row">
 						<h3 id={`p-${project.id}`} className="index-title">{project.title}</h3>
 						<StatusBadge status={project.status} />
+						{project.aiAssisted && <span className="sr-only">{aiAssistedLabel(project)}</span>}
 					</div>
 					<p className="index-summary">{project.summary}</p>
 					<p className="index-solution"><span className="mono">Solución -</span> {project.solution}</p>
@@ -64,6 +66,7 @@ export default function Proyectos() {
 				{project.shot && (
 					<a className="index-shot" href={project.url} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
 						<Shot project={project} sizes="220px" />
+						{project.aiAssisted && <AiBadge note={project.aiAssistedNote} />}
 					</a>
 				)}
 			</article>

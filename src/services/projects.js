@@ -41,6 +41,11 @@ const withShot = (p) => ({
 	shot: p.url ? `screenshot/${p.id}/${p.id}.jpg` : null,
 })
 
+/** Etiqueta accesible para proyectos creados con asistencia de IA. */
+export function aiAssistedLabel(project) {
+	return `Potenciado con IA${project.aiAssistedNote ? `: ${project.aiAssistedNote}` : ''}`;
+}
+
 /** Devuelve todos los proyectos, ordenados por estado y con ruta de captura resuelta. */
 export async function listProjects() {
 	return [...projectsData].sort(byOrder).map(withShot);
