@@ -1,0 +1,78 @@
+name: Vigilar soyjoelmv.dev.ar
+
+# Avisa por Discord si dev.ar desactiva el espacio (confirmación trimestral
+# vencida): el CNAME deja de publicarse y el dominio deja de servir GitHub Pages.
+# No reactiva el espacio: dev.ar no tiene API para confirmar ni verificar.
+on:
+  schedule:
+    - cron: '0 12 * * *' # 09:00 hora de Argentina
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar DNS y respuesta HTTPS
+        id: check
+        shell: bash
+        env:
+          DOMAIN: soyjoelmv.dev.ar
+          TARGET: joelmiguelvalente.github.io
+        run: |
+          cname="$(dig +short CNAME "$DOMAIN" | head -n1 | sed 's/\.$//')"
+          server="$(curl -sI --max-time 20 "https://$DOMAIN" | tr -d '\r' | awk -F': ' 'tolower($1)=="server" {gsub(/^ +| +$/, "", $2); print $2; exit}')"
+          status="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://$DOMAIN")"
+
+          echo "cname=$cname" >> "$GITHUB_OUTPUT"
+          echo "server=$server" >> "$GITHUB_OUTPUT"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+          if [ "$cname" = "$TARGET" ] && [ "$server" = "GitHub.com" ] && [ "$status" = "200" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "✓ $DOMAIN apunta a $TARGET y responde 200"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "✗ $DOMAIN no está sirviendo: CNAME=$cname, Server=$server, HTTP=$status"
+          fi
+
+      - name: Avisar por Discord
+        if: steps.check.outputs.ok == 'false'
+        shell: bash
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DOMAIN: soyjoelmv.dev.ar
+          CNAME: ${{ steps.check.outputs.cname }}
+          SERVER: ${{ steps.check.outputs.server }}
+          STATUS: ${{ steps.check.outputs.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "::warning::DISCORD_WEBHOOK_URL no está configurado en Secrets; no se envió el aviso."
+            exit 1
+          fi
+
+          payload="$(jq -n \
+            --arg domain "$DOMAIN" \
+            --arg cname "${CNAME:-ninguno}" \
+            --arg server "${SERVER:-ninguno}" \
+            --arg status "${STATUS:-sin respuesta}" \
+            --arg run "$RUN_URL" \
+            '{
+              content: "⚠️ **\( $domain )** no está disponible: dev.ar parece haber desactivado el espacio.",
+              embeds: [{
+                title: "Confirmá y verificá el espacio",
+                description: "CNAME: `\( $cname )`\nServer: `\( $server )`\nHTTP: `\( $status )`\n\n1. Revisá el mail de confirmación (o escribí a hola@dev.ar si el correo registrado ya no existe).\n2. Entrá a https://home.dev.ar/dashboard y tocá **Verificar ahora**.",
+                url: "https://home.dev.ar/dashboard",
+                color: 15158332,
+                footer: { text: "GitHub Actions · \( $run )" }
+              }]
+            }')"
+
+          code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 \
+            -H 'Content-Type: application/json' \
+            -X POST --data "$payload" "$WEBHOOK")"
+          echo "Discord respondió HTTP $code"
+          [ "$code" = "204" ] || [ "$code" = "200" ]
