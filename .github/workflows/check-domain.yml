@@ -4,8 +4,10 @@ name: Vigilar soyjoelmv.dev.ar
 # vencida): el CNAME deja de publicarse y el dominio deja de servir GitHub Pages.
 # No reactiva el espacio: dev.ar no tiene API para confirmar ni verificar.
 on:
+  # Cada hora: si GitHub salta o retrasa un disparo por carga, el siguiente
+  # cubre en minutos. Cada run dura ~15 s.
   schedule:
-    - cron: '0 12 * * *' # 09:00 hora de Argentina
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 permissions:
